@@ -453,7 +453,7 @@ function swapAB() {
 
 function createMannequin(color, heightCm, gender, name, role, otherConfig) {
     const group = new THREE.Group();
-    const h = heightCm * 0.01;
+    const h = heightCm * 0.01 / 1.039; // modelH: 頭球の頭頂が入力身長に一致する基準
     const bodyMat = new THREE.MeshPhongMaterial({
         color: color,
         transparent: true,
@@ -577,7 +577,7 @@ function qAim(d){
 
 // ----- 体の寸法（createMannequinと同じ比率） -----
 function makeDims(heightCm, gender){
-    const h=heightCm*0.01, headH=h*0.13, neckH=h*0.05, torsoH=h*0.37, legH=h*0.45;
+    const h=heightCm*0.01/1.039, headH=h*0.13, neckH=h*0.05, torsoH=h*0.37, legH=h*0.45;
     const torsoW=(gender==='male'?0.26:0.21)*(h/1.7), torsoD=torsoW*0.5;
     const armT=torsoW*0.3, legT=torsoW*0.4;
     const shoulderW=torsoW*0.5+armT*0.2;
